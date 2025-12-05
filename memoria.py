@@ -3,13 +3,13 @@ class MemoriaRAM:
         self.size = size
         self.ram = [0]*size
 
-    def leer(self, addr):
+    def read(self, addr):
         return self.ram[addr]
 
-    def escribir(self, addr, val):
+    def write(self, addr, val):
         self.ram[addr] = val & 0xFFFF  # 16 bits
         
-def cargar_programa(filename, memoria):
+def load_program(filename, memoria):
     with open(filename, "r") as f:
         lines = [l.strip() for l in f if l.strip()]
     i = 0
@@ -17,6 +17,6 @@ def cargar_programa(filename, memoria):
     while i < len(lines):
         opcode = int(lines[i])
         operand = int(lines[i+1])
-        memoria.escribir(mem_index, (opcode<<12) | operand)
+        memoria.write(mem_index, (opcode<<12) | operand)
         i += 2
         mem_index += 1

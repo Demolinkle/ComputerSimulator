@@ -1,24 +1,28 @@
 import pygame
 
-class Pantalla:
+class Output:
     def __init__(self):
         self.lineas = [""]
 
-    def mostrar(self, valor_ascii):
-        char = chr(valor_ascii)
+    def show(self, value_ascii):
+        char = chr(value_ascii)
+
         if char == "\n":
             self.lineas.append("")
-        else:
+        elif value_ascii >= 32:  # Ignorar control chars salvo \n
             self.lineas[-1] += char
 
-class Teclado:
-    def __init__(self):
-        self.valor = None
+    def get_text(self):
+        return "\n".join(self.lineas)
 
-    def capturar(self, eventos):
-        for event in eventos:
+class Input:
+    def __init__(self):
+        self.value = None
+
+    def capture(self, events):
+        for event in events:
             if event.type == pygame.KEYDOWN:
                 ch = event.unicode if event.unicode else chr(event.key & 0xFF)
-                self.valor = ord(ch)
+                self.value = ord(ch)
                 return True
         return False
