@@ -17,7 +17,7 @@ class CPU:
 
     def fetch(self):
         self.IR = self.ram.read(self.PC)
-        self.last_addr_accessed = self.PC      # ← ESTA LÍNEA ERA LA QUE FALTABA
+        self.last_addr_accessed = self.PC
         self.PC = (self.PC + 1) % self.ram.size
 
 

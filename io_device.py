@@ -11,10 +11,7 @@ class Output:
             self.lineas.append("")
         elif value_ascii >= 32:  # Ignorar control chars salvo \n
             self.lineas[-1] += char
-
-    def get_text(self):
-        return "\n".join(self.lineas)
-
+            
 class Input:
     def __init__(self):
         self.value = None
